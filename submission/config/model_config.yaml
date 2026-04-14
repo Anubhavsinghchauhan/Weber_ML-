@@ -1,0 +1,76 @@
+# StreamFlix Recommendation System Configuration
+
+data:
+  raw_data_dir: "../data"
+  processed_data_dir: "data/processed"
+  models_dir: "models"
+
+user_features:
+  embedding_dim: 128
+  min_watches_for_embedding: 1
+  cold_start_threshold: 5  # users with < 5 watches
+
+content_features:
+  embedding_dim: 128
+  pca_dim: 8  # compressed for ranker features
+  recency_decay_days: 365
+
+candidate_generation:
+  num_candidates: 500
+  collaborative_weight: 0.4
+  content_based_weight: 0.4
+  popularity_weight: 0.2
+  als:
+    factors: 64
+    regularization: 0.1
+    iterations: 15
+    alpha: 40.0
+  content_based:
+    top_k: 200
+  popularity:
+    top_k: 100
+    recency_boost_days: 90
+
+ranking:
+  model_type: "lightgbm"
+  lightgbm:
+    objective: "lambdarank"
+    metric: "ndcg"
+    num_leaves: 63
+    learning_rate: 0.05
+    n_estimators: 300
+    max_depth: 7
+    min_child_samples: 20
+    subsample: 0.8
+    colsample_bytree: 0.8
+    eval_at: [5, 10]
+  negative_sample_ratio: 3
+  completion_thresholds:
+    positive: 0.8
+    partial: 0.5
+  temporal_split_days: 60  # last 60 days for validation
+
+exploration:
+  num_exploitation: 8
+  num_exploration: 2
+  thompson_sampling:
+    prior_alpha: 1.0
+    prior_beta: 1.0
+  exploration_sources:
+    genre_exploration: 20
+    new_releases_days: 30
+    new_releases_count: 20
+    dissimilar_count: 10
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cache_ttl_seconds: 300
+  cache_maxsize: 10000
+  max_batch_size: 50
+  default_num_recommendations: 10
+  log_file: "logs/api_requests.jsonl"
+
+explainability:
+  max_similar_titles: 3
+  min_feature_importance: 0.05

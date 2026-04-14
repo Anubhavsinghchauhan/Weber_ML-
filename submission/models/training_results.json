@@ -1,0 +1,32 @@
+{
+  "metrics": {
+    "nDCG@10": 0.7741474731401954,
+    "MRR": 0.9188666666666667,
+    "HitRate@10": 1.0
+  },
+  "feature_importance": {
+    "interaction_cosine_sim": 488,
+    "interaction_genre_overlap": 320,
+    "user_num_watches": 68,
+    "user_tod_evening": 58,
+    "interaction_temporal_match": 55,
+    "content_popularity": 54,
+    "user_avg_completion_rate": 53,
+    "content_quality_score": 50,
+    "content_recency": 46,
+    "user_tod_morning": 40,
+    "user_diversity_entropy": 30,
+    "context_device_mobile": 27,
+    "user_Horror": 23,
+    "user_Action": 22,
+    "user_total_watch_hours": 22,
+    "user_Thriller": 21,
+    "user_binge_score": 21,
+    "user_days_since_last_watch": 21,
+    "content_log_num_reviews": 20,
+    "context_tod_evening": 19
+  },
+  "training_samples": 1094036,
+  "num_features": 61,
+  "num_groups": 5000
+}
